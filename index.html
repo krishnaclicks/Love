@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy Birthday</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Outfit:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="locked">
+    <div id="loader"><b class="beat">♥</b></div>
+    <div id="intro">
+      <h1>I have something special for you...</h1>
+      <button id="env" aria-label="Open the envelope">
+        <i class="paper">For you ♥</i><i class="front"></i><i class="flap"></i
+        ><i class="seal">♥</i>
+      </button>
+      <p>Tap the envelope</p>
+    </div>
+    <main class="s0">
+      <section id="bday">
+
+        </div>
+        <h2 class="rv">Happy 22nd Birthday, my love!</h2>
+        <p class="rv">24 December 2026</p>
+        <button id="cake" class="rv" aria-label="Blow out the candles">
+          <span class="candles"><i></i><i></i><i></i></span
+          ><span class="tier"></span><span class="tier low"></span>
+        </button>
+        <p id="wishmsg">Make a wish, then tap the cake.</p>
+        <p class="rv script">
+          Today the world got its sweetest gift: you. I hope this year is soft,
+          happy and full of everything you dream of.
+        </p>
+        <button class="btn" data-go="letter">Open my letter</button>
+      </section>
+      <section id="letter">
+        <article class="paper-card rv">
+          <b class="beat side">♥</b>
+          <h2>First, I owe you an apology</h2>
+          <p id="sorry" class="typed"></p>
+          <button class="btn" data-go="memories">Read My Heart</button>
+        </article>
+      </section>
+      <section id="memories">
+        <div class="beach" aria-hidden="true">
+          <i>🌴</i><i>🐚</i><i>🪸</i><i>🐚</i><i>🦀</i><i>🐚</i><i>🌊</i
+          ><i>🐚</i>
+        </div>
+        <h2 class="rv">Little Pieces of My Happiness</h2>
+        <div id="grid"></div>
+        <h3 class="rv">Our moments, in order</h3>
+        <ol id="timeline"></ol>
+      </section>
+      <section id="relive">
+        <h2 class="rv">Moments I Wish I Could Relive</h2>
+        <div id="car" class="rv"><div id="track"></div></div>
+        <div class="row">
+          <button class="btn" id="prev" aria-label="Previous">‹</button
+          ><button class="btn" id="pause">Pause</button
+          ><button class="btn" id="next" aria-label="Next">›</button>
+        </div>
+      </section>
+      <section id="reasons">
+        <h2 class="rv">12 Reasons I Love You</h2>
+        <div id="cards"></div>
+      </section>
+      <section id="promises">
+        <h2 class="rv">My Promises to You</h2>
+        <ul id="plist"></ul>
+      </section>
+      <section id="love" class="drop">
+        <div class="bigheart"><span>I LOVE YOU</span></div>
+        <p class="lovemsg script">
+          Today, on your birthday, and on every ordinary day after it.
+        </p>
+      </section>
+      <section id="wish">
+        <h2 class="rv">A Special Wish</h2>
+        <p id="wishtext" class="typed script"></p>
+        <button class="btn" id="morebtn">Reveal a hidden message</button>
+        <p id="more" class="script" hidden></p>
+      </section>
+      <section id="end">
+        <h2 class="rv">One last thing</h2>
+        <button class="btn beat" id="final">Open the final surprise</button
+        ><button id="secret" aria-label="A hidden heart">♥</button>
+      </section>
+    </main>
+    <div id="player">
+      <span id="viz">♫ <i></i><i></i><i></i><i></i></span
+      ><button id="play">Play</button><button id="mute">Mute</button
+      ><small id="merr"></small>
+    </div>
+    <dialog id="light">
+      <div class="stage"><img id="big" alt="" /></div>
+      <p id="cap"></p>
+      <div class="row">
+        <button class="btn" id="lp">‹</button
+        ><button class="btn" id="zoom">Zoom</button
+        ><button class="btn" id="ln">›</button
+        ><button class="btn" id="lx">Close</button>
+      </div>
+    </dialog>
+    <dialog id="sl">
+      <h2>You found my secret</h2>
+      <p id="secrettext" class="script"></p>
+      <button class="btn" id="sx">Close</button>
+    </dialog>
+    <dialog id="lock">
+      <h2>Unlock your surprise</h2>
+      <p>Enter your date of birth (DD.MM.YYYY)</p>
+      <input
+        id="code"
+        inputmode="decimal"
+        maxlength="10"
+        placeholder="DD.MM.YYYY"
+        aria-label="Date of birth"
+      />
+      <p id="wrong" role="alert"></p>
+      <button class="btn" id="unlock">Unlock</button
+      ><button class="btn" id="cancel">Close</button>
+    </dialog>
+    <div id="finale" hidden>
+      <div class="bigheart" id="boom"></div>
+      <h2 id="hb" hidden>Happy Birthday Papa!</h2>
+      <p id="finaltext" class="script"></p>
+      <button class="btn" id="again" hidden>Experience Again</button>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <audio id="music" src="music/unnale_unnale.mp3" loop preload="none"></audio>
+    <script src="script.js"></script>
+  </body>
+</html>

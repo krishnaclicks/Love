@@ -1,0 +1,763 @@
+:root {
+  --ink: #08040f;
+  --plum: #3b1760;
+  --lav: #cbb2ff;
+  --pink: #ff9ccb;
+  --cream: #fff3fa;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--cream);
+  font:
+    300 1.05rem/1.7 Outfit,
+    system-ui,
+    sans-serif;
+  text-align: center;
+  background: linear-gradient(120deg, var(--ink), #1d0a33, var(--ink), #2a0d2c);
+  background-size: 300% 300%;
+  animation: bg 20s ease infinite;
+}
+@keyframes bg {
+  50% {
+    background-position: 100% 100%;
+  }
+}
+.locked {
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+.script {
+  font-family: "Dancing Script", cursive;
+}
+h2 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.2;
+}
+section {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.btn {
+  border: 1px solid var(--pink);
+  border-radius: 40px;
+  padding: 8px 22px;
+  margin: 8px;
+  box-shadow: 0 0 16px #ff9ccb66;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: var(--plum);
+  transform: translateY(-2px);
+}
+.rv {
+  opacity: 0;
+  translate: 0 35px;
+  transition:
+    opacity 1s,
+    translate 1s;
+}
+.rv.on {
+  opacity: 1;
+  translate: 0;
+}
+.beat {
+  animation: beat 1.3s infinite;
+}
+@keyframes beat {
+  15%,
+  45% {
+    scale: 1.14;
+  }
+  30% {
+    scale: 1;
+  }
+  60% {
+    scale: 1;
+  }
+}
+#loader,
+#intro,
+#finale {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition:
+    opacity 1s,
+    visibility 1s;
+}
+#loader {
+  z-index: 35;
+  background: var(--ink);
+  font-size: 4rem;
+  color: var(--pink);
+}
+#intro {
+  z-index: 25;
+  background: radial-gradient(var(--plum), var(--ink) 70%);
+}
+.gone {
+  opacity: 0;
+  visibility: hidden;
+}
+#env {
+  position: relative;
+  width: min(300px, 75vw);
+  aspect-ratio: 3/2;
+  margin-top: 90px;
+  perspective: 800px;
+  filter: drop-shadow(0 0 28px var(--pink));
+}
+#env i {
+  position: absolute;
+  inset: 0;
+  font-style: normal;
+  transition: 1s;
+}
+.paper {
+  background: var(--cream);
+  color: var(--plum);
+  inset: 8% 7% !important;
+  font:
+    2rem "Dancing Script",
+    cursive !important;
+  padding-top: 10px;
+}
+.front {
+  background: linear-gradient(#8250bd, #512080);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+}
+.flap {
+  background: #9c6bd6;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  z-index: 3;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  color: var(--pink);
+  font-size: 2.5rem;
+}
+#env.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+#env.open .seal {
+  opacity: 0;
+}
+#env.open .paper {
+  transform: translateY(-70%) rotateX(360deg);
+  transition: 1.5s 0.6s;
+}
+.paper-card {
+  position: relative;
+  max-width: 700px;
+  padding: 30px;
+  border: 1px solid #cbb2ff55;
+  border-radius: 6px;
+  background: #1a0b2bcc;
+  box-shadow: 0 0 50px #9d4edd55;
+}
+.side {
+  display: inline-block;
+  font-size: 3rem;
+  color: var(--pink);
+  text-shadow: 0 0 25px var(--pink);
+}
+.typed {
+  white-space: pre-line;
+  min-height: 8em;
+  max-width: 650px;
+}
+#grid,
+#cards {
+  display: grid;
+  gap: 28px;
+  width: 100%;
+  max-width: 1100px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+.pola {
+  background: var(--cream);
+  color: #2b1240;
+  padding: 10px 10px 14px;
+  rotate: var(--r);
+  transition:
+    0.4s,
+    opacity 1s,
+    translate 1s;
+}
+.pola:hover {
+  rotate: 0deg;
+  scale: 1.04;
+  box-shadow: 0 0 30px var(--pink);
+}
+.pola img,
+.slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.pola b {
+  display: block;
+  font:
+    700 1.4rem "Dancing Script",
+    cursive;
+}
+#timeline {
+  list-style: none;
+  padding: 0 0 0 24px;
+  border-left: 2px solid var(--pink);
+  text-align: left;
+}
+#timeline li {
+  margin: 20px 0;
+}
+#car {
+  width: min(380px, 90vw);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#track {
+  display: flex;
+  transition: transform 0.8s;
+}
+.slide {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.card {
+  height: 190px;
+  perspective: 900px;
+  padding: 0;
+}
+.card > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: 0.8s;
+}
+.card.flip > span {
+  transform: rotateY(180deg);
+}
+.card i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 18px;
+  font-style: normal;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  background: linear-gradient(145deg, var(--plum), #160824);
+  box-shadow: 0 0 20px #cbb2ff44;
+}
+.card i:first-child {
+  font-size: 3.5rem;
+  color: var(--pink);
+  text-shadow: 0 0 20px var(--pink);
+}
+.card i:last-child {
+  transform: rotateY(180deg);
+}
+#plist {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  font-size: 1.3rem;
+}
+#plist li {
+  margin: 18px 0;
+}
+#plist li:before {
+  content: "✓ ";
+  color: var(--pink);
+  text-shadow: 0 0 12px var(--pink);
+}
+#love {
+  background: radial-gradient(circle, #a02a8c66, transparent 65%);
+}
+.bigheart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(380px, 85vw);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 35px var(--pink));
+}
+.bigheart:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--pink), #9d4edd);
+  clip-path: path(
+    "M50 90C20 68 0 50 0 30C0 5 35 0 50 22C65 0 100 5 100 30C100 50 80 68 50 90Z"
+  );
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  margin: -50px;
+  transform: scale(3.2);
+}
+.bigheart span {
+  position: relative;
+  font:
+    700 2.3rem "Dancing Script",
+    cursive;
+}
+.script {
+  font-size: 1.6rem;
+  max-width: 700px;
+}
+#secret {
+  position: absolute;
+  right: 7%;
+  bottom: 110px;
+  color: var(--pink);
+  opacity: 0.45;
+  font-size: 0.9rem;
+  text-shadow: 0 0 10px var(--pink);
+}
+dialog {
+  color: var(--cream);
+  background: #170a29;
+  border: 1px solid var(--pink);
+  border-radius: 14px;
+  max-width: 92vw;
+  text-align: center;
+}
+dialog::backdrop {
+  background: #05020ae8;
+}
+dialog[open] {
+  animation: unfold 0.9s;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-70deg) scale(0.6);
+  }
+}
+.stage {
+  overflow: auto;
+  max-height: 65vh;
+}
+#big {
+  max-width: 100%;
+  max-height: 65vh;
+}
+#big.z {
+  max-width: 200%;
+  max-height: 130vh;
+}
+#finale {
+  z-index: 20;
+  background: #04010af5;
+  overflow: auto;
+}
+#boom {
+  animation: beat 0.55s infinite;
+}
+#boom.burst {
+  animation: pop 0.5s forwards;
+}
+@keyframes pop {
+  to {
+    scale: 2;
+    opacity: 0;
+  }
+}
+#finale.done #boom {
+  animation: beat 1.3s infinite;
+  width: 150px;
+  flex-shrink: 0;
+}
+#finale.done #boom:before {
+  transform: scale(1.4);
+}
+#player {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  translate: -50%;
+  z-index: 30;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: #1d0c30e6;
+  border: 1px solid #cbb2ff66;
+  font-size: 0.9rem;
+}
+#viz i {
+  display: inline-block;
+  width: 3px;
+  height: 5px;
+  margin-right: 2px;
+  background: var(--pink);
+}
+.playing #viz i {
+  animation: eq 0.7s infinite alternate;
+}
+#viz i:nth-child(even) {
+  animation-delay: 0.35s !important;
+}
+@keyframes eq {
+  to {
+    height: 18px;
+  }
+}
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 28;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+section {
+  overflow-x: clip;
+}
+/* Light pink theme */
+body {
+  color: #4a1237;
+  background: linear-gradient(120deg, #ffc4dc, #ffd6e7, #f8c1e4, #ffcbd8);
+  background-size: 300% 300%;
+}
+#intro {
+  background: radial-gradient(#ffe0ee, #ffb6d3);
+}
+#loader {
+  background: #ffc4dc;
+  color: #d6246e;
+}
+.btn {
+  border-color: #c2185b;
+  background: #fff6;
+}
+.btn:hover {
+  background: #c2185b;
+  color: #fff;
+}
+.paper-card {
+  background: #fff8fbdd;
+  border-color: #f48fb1;
+}
+.side,
+#plist li:before,
+#secret {
+  color: #d6246e;
+}
+.card,
+.bigheart span {
+  color: #fff;
+}
+.card i {
+  background: linear-gradient(145deg, #d6488a, #8e3a9d);
+}
+dialog,
+#finale,
+#player {
+  color: #fff3fa;
+}
+dialog .btn,
+#finale .btn,
+#player {
+  color: #fff3fa;
+}
+/* Cake, candles, cake pops */
+#cake {
+  width: min(260px, 80vw);
+  padding: 0;
+}
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 30px;
+}
+.candles i {
+  position: relative;
+  width: 10px;
+  height: 44px;
+  background: repeating-linear-gradient(45deg, #fff 0 5px, #e0447f 5px 10px);
+}
+.candles i:before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -24px;
+  width: 16px;
+  height: 24px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(#fff7a8, #ff9a1f);
+  box-shadow: 0 0 18px 6px #ffc947;
+  animation: flame 0.4s infinite alternate;
+}
+@keyframes flame {
+  to {
+    scale: 0.85 1.12;
+  }
+}
+.out .candles i:before {
+  display: none;
+}
+.tier {
+  display: block;
+  height: 60px;
+  margin: 0 30px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(#fff 0 16px, #f06ca4 16px);
+}
+.tier.low {
+  margin: 0;
+  height: 75px;
+  background: linear-gradient(#fff 0 18px, #a9578f 18px);
+}
+.pops {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+.pops i {
+  position: relative;
+  width: 46px;
+  height: 110px;
+}
+.pops i:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #ff6fa8 45%);
+}
+.pops i:after {
+  content: "";
+  position: absolute;
+  top: 45px;
+  left: 20px;
+  width: 6px;
+  height: 65px;
+  background: #fff;
+}
+.pops i:nth-child(even):before {
+  background: radial-gradient(circle at 30% 30%, #fff, #a866e0 45%);
+}
+/* Beach behind the memories */
+#memories {
+  background: linear-gradient(
+    #bfe9f5,
+    #8fd6df 28%,
+    #fff 31%,
+    #f8dfb4 34%,
+    #f3d3a3
+  );
+}
+#memories > :not(.beach) {
+  position: relative;
+  z-index: 1;
+}
+.beach i {
+  position: absolute;
+  font-style: normal;
+  font-size: 2.4rem;
+  left: 2%;
+  top: 4%;
+}
+.beach i:nth-child(2) {
+  left: auto;
+  right: 3%;
+  top: 18%;
+}
+.beach i:nth-child(3) {
+  top: 36%;
+}
+.beach i:nth-child(4) {
+  left: auto;
+  right: 2%;
+  top: 52%;
+}
+.beach i:nth-child(5) {
+  top: 68%;
+}
+.beach i:nth-child(6) {
+  left: auto;
+  right: 4%;
+  top: 80%;
+}
+.beach i:nth-child(7) {
+  left: auto;
+  right: 8%;
+  top: 3%;
+}
+.beach i:nth-child(8) {
+  left: 8%;
+  top: 94%;
+}
+/* Code box */
+#code {
+  font: inherit;
+  text-align: center;
+  padding: 10px;
+  border-radius: 30px;
+  border: 2px solid #ff9ccb;
+  width: 220px;
+}
+/* Letter and later pages wait for a tap */
+.s0 #bday ~ section,
+.s1 #letter ~ section {
+  display: none;
+}
+/* Balloons in one even row above the greeting */
+#bday {
+  justify-content: flex-start;
+  padding-top: 200px;
+}
+.balloons {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-evenly;
+}
+.balloons i {
+  position: relative;
+  width: clamp(38px, 9vw, 64px);
+  height: clamp(48px, 11vw, 80px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff, #ff5fa2 40%);
+  animation: float 3s ease-in-out infinite alternate;
+}
+.balloons i:after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 60px;
+  background: #8e3a6a;
+}
+.balloons i:nth-child(even) {
+  background: radial-gradient(circle at 32% 28%, #fff, #a866e0 40%);
+  margin-top: 28px;
+  animation-delay: -1.5s;
+}
+@keyframes float {
+  to {
+    translate: 0 -12px;
+  }
+}
+/* Promises arrive one by one */
+#plist {
+  max-width: 640px;
+}
+#plist li {
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  translate: -30px 0;
+  transition:
+    opacity 0.8s,
+    translate 0.8s;
+}
+#plist li:before {
+  content: "💖";
+}
+#plist.on li {
+  opacity: 1;
+  translate: 0;
+}
+/* Falling heart */
+#love {
+  overflow: hidden;
+}
+#love .bigheart,
+.lovemsg {
+  opacity: 0;
+}
+#love.on .bigheart {
+  animation:
+    drop 1.4s both,
+    beat 1.3s 1.4s infinite;
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    translate: 0 -100vh;
+  }
+  55% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  70% {
+    translate: 0 -60px;
+  }
+  85% {
+    translate: 0 0;
+  }
+  92% {
+    translate: 0 -14px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+#love.on .lovemsg {
+  opacity: 1;
+  transition: opacity 1.5s 1.6s;
+}
+/* Big birthday greeting at the end */
+#finale {
+  justify-content: safe center;
+  padding-bottom: 80px;
+}
+#hb {
+  font-size: clamp(3.2rem, 14vw, 7rem);
+  margin: 0;
+  color: #ff9ccb;
+  text-shadow: 0 0 30px #ff5fa2;
+}
