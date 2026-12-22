@@ -215,7 +215,8 @@ $("#env").onclick = () => {
     $("#intro").classList.add("gone");
     document.body.classList.remove("locked");
     watch();
-  }, 2600);
+    $("#cake").classList.add("arrive");
+  }, 3700);
 };
 document.querySelectorAll("[data-go]").forEach(
   (b) =>
@@ -282,7 +283,7 @@ function spawn(x, y, vx, vy, ch, life, gr = 0) {
       life,
       gr,
       s: 8 + R() * 14,
-      c: R() < 0.5 ? "#ff5fa2" : "#a866e0",
+      c: ["#ff5fa2", "#a866e0", "#64b5f0"][(R() * 3) | 0],
     });
 }
 function burst(x, y, n) {
@@ -370,17 +371,26 @@ function finale() {
     $("#boom").classList.add("burst");
     burst(b.x + b.width / 2, b.y + b.height / 2, 500);
     ending = true;
-    $("#hb").hidden = false;
-    setTimeout(
-      () =>
-        type($("#finaltext"), TEXT.final, () => {
-          $("#boom").classList.remove("burst");
-          f.classList.add("done");
-          $("#again").hidden = false;
-        }),
-      1200,
-    );
-  }, 2500);
+    f.classList.add("photo");
+    // photo first, then handwriting, then the message
+    setTimeout(() => {
+      $("#hb").hidden = false;
+      const wait = writeGreeting($("#hb"));
+      const msg = $("#finaltext");
+      msg.textContent = TEXT.final;
+      msg.style.minHeight = msg.offsetHeight + "px"; // no jumping while typing
+      msg.textContent = "";
+      setTimeout(
+        () =>
+          type(msg, TEXT.final, () => {
+            $("#boom").classList.remove("burst");
+            f.classList.add("done");
+            $("#again").hidden = false;
+          }),
+        wait,
+      );
+    }, 2200);
+  }, 1500);
 }
 $("#again").onclick = () => location.reload();
 // The player and particles stay above the finale

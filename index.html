@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Happy Birthday</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Outfit:wght@300;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Outfit:wght@300;500&family=IM+Fell+English:ital@0;1&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="enhance.css" />
   </head>
   <body class="locked">
     <div id="loader"><b class="beat">♥</b></div>
@@ -125,6 +126,8 @@
       ><button class="btn" id="cancel">Close</button>
     </dialog>
     <div id="finale" hidden>
+      <!-- FINAL SURPRISE PHOTO: replace images/final-memory.jpg -->
+      <div id="finalphoto" aria-hidden="true"><img class="blur" src="images/final-memory.jpg" alt="" /><img class="main" src="images/final-memory.jpg" alt="" /></div>
       <div class="bigheart" id="boom"></div>
       <h2 id="hb" hidden>Happy Birthday Papa!</h2>
       <p id="finaltext" class="script"></p>
@@ -133,5 +136,6 @@
     <canvas id="fx" aria-hidden="true"></canvas>
     <audio id="music" src="music/unnale_unnale.mp3" loop preload="none"></audio>
     <script src="script.js"></script>
+    <script src="enhance.js"></script>
   </body>
 </html>

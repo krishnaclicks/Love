@@ -1,0 +1,87 @@
+:root { --sky: #a9dcff; --sky-deep: #5aaee6; }
+
+/* ---------- Pastel blue accents ---------- */
+body { background-image: linear-gradient(120deg, #ffc4dc, #cfeaff, #ffd6e7, #bfe2ff, #ffcbd8); }
+#intro { background: radial-gradient(circle, #ffe6f2, #ffbdd8 55%, #bfe2ff); }
+#letter, #reasons, #wish { background: radial-gradient(ellipse at 50% 45%, #b5deffaa, transparent 70%); }
+#promises, #end { background: linear-gradient(transparent, #c4e6ff99, transparent); }
+h2::after { content: ""; display: block; width: 110px; height: 4px; margin: 6px auto 0; border-radius: 4px; background: linear-gradient(90deg, #ff8fc2, var(--sky-deep), var(--sky)); }
+dialog h2::after, #finale h2::after { display: none; }
+.btn { box-shadow: 0 0 0 3px #a9dcff99, 0 0 18px #7cc4f5aa; }
+.paper-card { border: 2px solid var(--sky); box-shadow: 0 0 0 6px #ffd6e799, 0 0 45px #7cc4f588; }
+.pola { box-shadow: 0 6px 22px #5aaee655; border-bottom: 4px solid var(--sky); }
+.card:nth-child(even) i { background: linear-gradient(145deg, #c5e8ff, #ead8ff); color: #3d1450; }
+.card:nth-child(even) i:first-child { color: #d6246e; }
+#timeline { border-left-color: var(--sky-deep); }
+#plist li:nth-child(even) { text-shadow: 0 0 14px #7cc4f5; }
+dialog, #player { border-color: var(--sky); }
+#viz i:nth-child(even) { background: var(--sky); }
+
+/* ---------- Envelope: cover slides down, letter rises and turns twice ---------- */
+#intro h1, #intro p { transition: opacity 0.6s; }
+#intro:has(#env.open) h1, #intro:has(#env.open) p { opacity: 0; }
+#env { transition: translate 1.4s cubic-bezier(0.45, 0, 0.25, 1); }
+#env.open { translate: 0 60px; }
+#env::before { content: ""; position: absolute; inset: 0; background: #6d349f; }
+#env .paper { z-index: 1; transform-style: preserve-3d; }
+.paper::after { content: "♥"; position: absolute; inset: 0; display: grid; place-content: center; color: #d6246e; background: linear-gradient(135deg, #ffe0ee, #d5eeff); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; }
+#env .flap, #env .front, #env .seal { transition: transform 1.1s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.6s; }
+#env.open .flap { transform: translateY(26%); z-index: 3; }
+#env.open .front, #env.open .seal { transform: translateY(26%); }
+#env.open .paper { transition: none; transform: translateY(-122%) rotateY(720deg); animation: rise 3s 0.35s cubic-bezier(0.42, 0, 0.25, 1) both; }
+@keyframes rise { from { transform: translateY(0) rotateY(0); } to { transform: translateY(-122%) rotateY(720deg); } }
+#cake.arrive { animation: arrive 1.4s 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(45px) scale(0.75); } }
+
+/* ---------- Background decorations ---------- */
+.decor { width: clamp(72px, 14vw, 140px); height: auto; aspect-ratio: 1; object-fit: contain; flex-shrink: 0; margin-top: 32px; opacity: 0.45; pointer-events: none; user-select: none; }
+.decor.left { align-self: flex-start; }
+.decor.right { align-self: flex-end; }
+
+/* ---------- Butterflies ---------- */
+#butterflies { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 27; }
+.bf { position: absolute; left: 0; top: 0; display: flex; perspective: 120px; will-change: transform, opacity; }
+.bf span { width: calc(var(--size) / 2); transform-origin: right; animation: flapL var(--flap) ease-in-out infinite alternate; }
+.bf span + span { transform-origin: left; scale: -1 1; }
+.bf svg { display: block; width: 100%; }
+.bf.pink { fill: #ff6fae; }
+.bf.blue { fill: #62b4ee; }
+@keyframes flapL { to { transform: rotateY(68deg); } }
+body:has(#finale:not([hidden])) #butterflies { opacity: 0.45; }
+
+/* ---------- Final surprise ---------- */
+#finale > :not(#finalphoto) { position: relative; z-index: 1; flex-shrink: 0; }
+#finalphoto { position: fixed; inset: 0; opacity: 0; transition: opacity 2.2s ease; pointer-events: none; }
+#finalphoto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#finalphoto .blur { object-fit: cover; filter: blur(24px); transform: scale(1.1); }
+#finalphoto .main { object-fit: contain; transform: scale(1.06); transition: transform 8s ease-out; }
+#finalphoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#04010a22 30%, #12051fb0 62%, #12051ff2); }
+#finale.photo #finalphoto { opacity: 1; }
+#finale.photo .main { transform: none; }
+#finale.photo { justify-content: flex-end; justify-content: safe flex-end; }
+#finale.photo #boom:not(.burst) { width: 70px; }
+#finale.done #boom:before { transform: scale(0.65); }
+#finale.done #boom { width: 70px; }
+#hb { font-size: clamp(2.3rem, 11vw, 6.5rem); line-height: 1.25; color: #ffc1dc; text-shadow: 0 0 18px #ff5fa2, 0 0 40px #7cc4f5; }
+#hb .line { display: block; white-space: nowrap; }
+#hb .ch { display: inline-block; white-space: pre; padding: 0 0.04em; margin: 0 -0.04em; animation: write 0.6s ease-in-out both; }
+@keyframes write { from { clip-path: inset(-30% 110% -30% -30%); opacity: 0; } 30% { opacity: 1; } to { clip-path: inset(-30% -30% -30% -30%); } }
+#finaltext { margin: 8px 0; text-shadow: 0 2px 10px #000; }
+#finale #again[hidden] { display: block !important; visibility: hidden; }
+
+/* white backgrounds in downloaded images melt into the page */
+.decor { mix-blend-mode: multiply; }
+
+/* ---------- Old parchment letters ---------- */
+:root { --parchment: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(circle at 12% 18%, #a8702c38, transparent 22%), radial-gradient(circle at 86% 78%, #8c561e3d, transparent 26%), radial-gradient(ellipse at center, #f6e7c1 45%, #e4c88f 80%, #bd9355); }
+#env .paper, .paper::after, .paper-card { background: var(--parchment); color: #4a2a12; box-shadow: inset 0 0 18px #7a4a1a99; }
+#env .paper { font-style: italic !important; }
+.paper::after { color: #8e1b2c; }
+.paper-card { border: 0; padding: 46px 34px; filter: drop-shadow(0 12px 22px #6b451f77); box-shadow: inset 0 0 55px #7a4a1a8c;
+  clip-path: polygon(0 1%, 8% 0, 19% .9%, 33% .1%, 48% 1%, 63% 0, 77% .8%, 90% 0, 100% 1.2%, 99% 14%, 100% 29%, 98.8% 47%, 100% 66%, 99% 83%, 100% 99%, 88% 100%, 74% 99.1%, 58% 100%, 43% 99%, 27% 100%, 12% 99.2%, 0 100%, 1.1% 84%, 0 68%, 1.3% 49%, 0 31%, 1% 15%); }
+.paper-card::before { content: ""; position: absolute; inset: 18px; border: 3px double #8a5a2a88; pointer-events: none; }
+.paper-card h2, .paper-card .typed { color: #4a2a12; }
+.paper-card .typed { font: italic 1.25rem/1.8 "IM Fell English", Georgia, serif; }
+.paper-card h2::after { background: linear-gradient(90deg, transparent, #8a5a2a, transparent); height: 2px; }
+.paper-card .side { color: #8e1b2c; text-shadow: none; }
+.paper-card .btn { position: relative; border-color: #8e1b2c; background: #8e1b2c; color: #fbeccb; box-shadow: 0 3px 10px #4a2a1266; }
