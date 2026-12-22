@@ -1,3 +1,1 @@
-Put your six images here:
-1-rabbit  2-beach  3-icecream  4-flowers  5-butterflies  6-cute
-(.png, .jpg, .jpeg or .webp, lowercase)
+Decoration images. File paths are listed at the top of enhance.js.

@@ -1,23 +1,28 @@
-// ===== SIX BACKGROUND DECORATIONS: save your images in images/decor
-// with these names, as .png, .jpg, .jpeg or .webp =====
+// ===== DECORATIONS (images/decor) and the one centre bouquet (images/bouquet.png) =====
 const DECOR = [
-  // [section, image path, side]
-  ["#bday", "images/decor/1-rabbit", "left"],
-  ["#memories", "images/decor/2-beach", "right"],
-  ["#relive", "images/decor/3-icecream", "left"],
-  ["#reasons", "images/decor/4-flowers", "right"],
-  ["#promises", "images/decor/5-butterflies", "left"],
-  ["#wish", "images/decor/6-cute", "right"],
+  // [where, image path, how many, extra class]
+  ["#bday", "images/decor/1-rabbit.png", 2],
+  ["#moments", "images/decor/2-beach.jpg", 1], // placed just above the beach section
+  ["#relive", "images/decor/3-icecream.png", 2],
+  ["#reasons", "images/bouquet.png", 1, "bouquet"],
+  ["#promises", "images/decor/5-butterflies.png", 2, "wings"],
+  ["#wish", "images/decor/6-cute.webp", 2],
 ];
-// Each sits in its own row at the end of a section, so it never covers content
-DECOR.forEach(([section, src, side]) => {
-  const img = new Image();
-  img.alt = "";
-  img.className = "decor " + side;
-  const types = ["png", "jpg", "jpeg", "webp"];
-  img.onload = () => document.querySelector(section).append(img);
-  img.onerror = () => types.length && (img.src = `${src}.${types.shift()}`);
-  img.onerror();
+// Each set sits in its own row, so it never covers content
+DECOR.forEach(([where, src, count, extra]) => {
+  const row = document.createElement("div");
+  row.className = "decor-row " + (extra || "");
+  row.setAttribute("aria-hidden", "true");
+  const target = document.querySelector(where);
+  where == "#moments" ? target.before(row) : target.append(row);
+  for (let i = 0; i < count; i++) {
+    const img = new Image();
+    img.alt = "";
+    img.className = "decor";
+    img.src = src;
+    img.onerror = () => img.remove();
+    row.append(img);
+  }
 });
 
 // Letter-by-letter handwriting; returns how long it takes (ms)
@@ -72,7 +77,7 @@ function writeGreeting(el) {
     el.className = "bf " + (i % 2 ? "blue" : "pink");
     el.innerHTML = `<span>${wing}</span><span>${wing}</span>`;
     el.style.setProperty("--flap", 0.28 + Math.random() * 0.2 + "s");
-    el.style.setProperty("--size", 20 + Math.random() * 14 + "px");
+    el.style.setProperty("--size", 28 + Math.random() * 16 + "px");
     layer.append(el);
     const b = { el, follow: i < 3, i };
     reset(b);

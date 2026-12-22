@@ -10,4 +10,6 @@ Open `index.html` to run it (fonts need internet).
 
 ## Replaceable images
 - **Final surprise photo:** replace `images/final-memory.jpg` (keep the same name).
-- **Six decorations:** save your images in `images/decor/` named `1-rabbit`, `2-beach`, `3-icecream`, `4-flowers`, `5-butterflies`, `6-cute` (.png, .jpg, .jpeg or .webp, lowercase). Transparent PNGs look best.
+- **Six decorations:** save your images in `images/decor/` named `1-rabbit`, `2-beach`, `3-icecream`, `4-flowers`, `5-butterflies`, `6-cute` (to change a file type, edit the paths at the top of `enhance.js`). Transparent PNGs look best.
+- **Centre bouquet:** `images/bouquet.png`.
+- **Beach background:** `images/beach-bg.jpg` (a large photo, 1600 px wide or more).

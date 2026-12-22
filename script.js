@@ -240,7 +240,7 @@ $("#sx").onclick = () => $("#sl").close();
 
 // Music
 const music = $("#music"),
-  noMusic = () => ($("#merr").textContent = "Add music/background.mp3");
+  noMusic = () => ($("#merr").textContent = "Add music/unnale_unnale.mp3");
 music.onerror = noMusic;
 $("#play").onclick = () =>
   music.paused ? music.play().catch(noMusic) : music.pause();
@@ -252,6 +252,16 @@ $("#mute").onclick = (e) => {
   music.muted = !music.muted;
   e.target.textContent = music.muted ? "Unmute" : "Mute";
 };
+
+// NEW: play on open, or on the first tap if the browser blocks it
+const startMusic = () => music.play().catch(() => {});
+document.addEventListener("click", startMusic);
+document.addEventListener("keydown", startMusic);
+music.addEventListener("play", () => {
+  document.removeEventListener("click", startMusic);
+  document.removeEventListener("keydown", startMusic);
+}, { once: true });
+startMusic();
 
 // Particles: stars, floating hearts, petals, cursor sparkle, explosion
 const cv = $("#fx"),
